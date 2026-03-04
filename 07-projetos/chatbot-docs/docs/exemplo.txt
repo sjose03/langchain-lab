@@ -1,0 +1,42 @@
+LangChain: Framework para Aplicacoes com LLMs
+
+LangChain eh um framework open-source para desenvolvimento de aplicacoes baseadas em
+modelos de linguagem (LLMs). A versao 1.0 foi lancada em 2025, consolidando a API e
+trazendo estabilidade para producao. O framework permite integrar LLMs com fontes de
+dados externas, ferramentas e APIs de forma modular e extensivel.
+
+O conceito central do LangChain eh o LCEL (LangChain Expression Language), que utiliza
+o operador pipe (|) para encadear componentes. Com LCEL, voce pode construir pipelines
+como: prompt | llm | parser, onde cada etapa transforma os dados e passa para a proxima.
+Isso torna o codigo declarativo, legivel e facil de compor.
+
+Os principais componentes incluem: prompts (templates para instrucoes), modelos de chat
+(como ChatOllama, ChatOpenAI), parsers de saida (StrOutputParser, JsonOutputParser),
+retrievers (para busca semantica), e ferramentas (para agentes executarem acoes).
+
+LangGraph: Workflows com Estado para Agentes
+
+LangGraph eh uma extensao do LangChain para criar workflows com estado usando grafos.
+Diferente de chains lineares, o LangGraph permite fluxos condicionais, loops e
+paralelismo. Cada workflow eh definido como um StateGraph com nos (funcoes) e arestas
+(transicoes entre nos).
+
+Caracteristicas principais do LangGraph:
+- StateGraph: define o estado compartilhado entre todos os nos do grafo
+- Nos (nodes): funcoes que processam e transformam o estado
+- Arestas (edges): conectam nos, podendo ser condicionais
+- Checkpointing: salva o estado do grafo para retomar execucao ou depurar
+- MemorySaver: persiste o historico de conversas entre invocacoes
+
+Casos de uso comuns:
+- Chatbots com memoria de conversa e RAG (Retrieval Augmented Generation)
+- Sistemas RAG avancados com re-ranking e verificacao de relevancia
+- Agentes autonomos que decidem quais ferramentas usar
+- Sistemas multi-agente com supervisor coordenando agentes especializados
+- Pipelines de pesquisa com planejamento, execucao e revisao
+
+RAG (Retrieval Augmented Generation) eh um padrao que combina busca semantica com
+geracao de texto. Primeiro, documentos sao divididos em chunks e indexados com embeddings.
+Na hora da pergunta, os chunks mais relevantes sao recuperados e passados como contexto
+para o LLM, que gera uma resposta baseada nos documentos. Isso reduz alucinacoes e
+permite respostas atualizadas sem re-treinar o modelo.
