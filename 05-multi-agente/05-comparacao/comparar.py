@@ -12,7 +12,7 @@ from typing import TypedDict, Annotated
 import operator
 import time
 
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 
 TASK = "Explique os beneficios de usar testes automatizados em software"
 

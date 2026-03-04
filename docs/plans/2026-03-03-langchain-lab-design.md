@@ -20,7 +20,7 @@
 - `jupyter`
 - `langfuse` (observabilidade open-source)
 
-**Pre-requisito externo:** Ollama instalado com modelo (ex: llama3.2 ou mistral)
+**Pre-requisito externo:** Ollama instalado com modelo (ex: qwen3:8b ou mistral)
 
 ## Estrutura de Modulos
 

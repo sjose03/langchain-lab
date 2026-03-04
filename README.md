@@ -6,7 +6,7 @@ Repositorio de estudo progressivo de LangChain e LangGraph com Ollama (modelos l
 
 - **Python 3.12+**
 - **Ollama** instalado ([ollama.com](https://ollama.com))
-- Modelo **llama3.2** baixado
+- Modelo **qwen3:8b** baixado
 - Modelo de embeddings **nomic-embed-text** baixado
 - **uv** como gerenciador de pacotes ([docs.astral.sh/uv](https://docs.astral.sh/uv))
 
@@ -20,7 +20,7 @@ uv sync
 cp .env.example .env
 
 # 3. Baixar modelos do Ollama
-ollama pull llama3.2
+ollama pull qwen3:8b
 ollama pull nomic-embed-text
 ```
 

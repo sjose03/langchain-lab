@@ -62,7 +62,7 @@ build-backend = "hatchling.build"
 ```env
 # Ollama
 OLLAMA_BASE_URL=http://localhost:11434
-OLLAMA_MODEL=llama3.2
+OLLAMA_MODEL=qwen3:8b
 OLLAMA_EMBEDDING_MODEL=nomic-embed-text
 
 # LangSmith (opcional - para modulo 06)
@@ -100,8 +100,8 @@ mkdir -p 01-fundamentos 02-rag/dados 03-agentes 04-langgraph 05-multi-agente/05-
 
 A README in Portuguese explaining:
 - What the repo is
-- Prerequisites (Python 3.12+, Ollama, a model like llama3.2)
-- How to set up (`uv sync`, copy .env, `ollama pull llama3.2`)
+- Prerequisites (Python 3.12+, Ollama, a model like qwen3:8b)
+- How to set up (`uv sync`, copy .env, `ollama pull qwen3:8b`)
 - Module overview (01 through 07 with one-line descriptions)
 - How to run notebooks (`uv run jupyter notebook`)
 
@@ -149,7 +149,7 @@ load_dotenv()
 ```python
 from langchain_ollama import ChatOllama
 
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 
 response = llm.invoke("Explique o que eh inteligencia artificial em 2 frases.")
 print(response.content)
@@ -268,7 +268,7 @@ final_prompt = ChatPromptTemplate.from_messages([
 
 # Connect to LLM
 from langchain_ollama import ChatOllama
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 chain = final_prompt | llm
 response = chain.invoke({"input": "rapido"})
 print(response.content)
@@ -299,7 +299,7 @@ from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 
 # Simple chain: prompt | llm | parser
 prompt = ChatPromptTemplate.from_template("Resuma em uma frase: {texto}")
@@ -357,7 +357,7 @@ from langchain_core.output_parsers import JsonOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_ollama import ChatOllama
 
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 parser = JsonOutputParser()
 
 prompt = ChatPromptTemplate.from_template(
@@ -407,7 +407,7 @@ from langchain_core.runnables.history import RunnableWithMessageHistory
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_ollama import ChatOllama
 
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 
 prompt = ChatPromptTemplate.from_messages([
     ("system", "Voce eh um assistente prestativo."),
@@ -591,7 +591,7 @@ db = Chroma.from_documents(chunks, embeddings)
 retriever = db.as_retriever(search_kwargs={"k": 3})
 
 # 5. Generate
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 prompt = ChatPromptTemplate.from_template(
     "Responda baseado no contexto abaixo.\n\n"
     "Contexto: {context}\n\n"
@@ -715,7 +715,7 @@ def buscar_clima(cidade: str) -> str:
     return climas.get(cidade, "Cidade nao encontrada")
 
 # Bind tools to LLM
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 llm_with_tools = llm.bind_tools([calcular, buscar_clima])
 
 # LLM decides which tool to call
@@ -765,7 +765,7 @@ def buscar_capital(pais: str) -> str:
     capitais = {"Brasil": "Brasilia", "Franca": "Paris", "Japao": "Toquio"}
     return capitais.get(pais, "Desconhecido")
 
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 
 agent = create_react_agent(llm, [calcular, buscar_capital])
 
@@ -812,7 +812,7 @@ def buscar_info(topico: str) -> str:
     }
     return info.get(topico.lower(), "Sem informacao sobre esse topico.")
 
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 memory = MemorySaver()
 
 agent = create_react_agent(llm, [buscar_info], checkpointer=memory)
@@ -974,7 +974,7 @@ class State(TypedDict):
     categoria: str
     resposta: str
 
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 
 def classificar(state: State) -> dict:
     response = llm.invoke(
@@ -1038,7 +1038,7 @@ class State(TypedDict):
     feedback: str
     iteration: int
 
-llm = ChatOllama(model="llama3.2", temperature=0.7)
+llm = ChatOllama(model="qwen3:8b", temperature=0.7)
 
 def write(state: State) -> dict:
     if state.get("feedback"):
@@ -1155,7 +1155,7 @@ from langgraph.store.memory import InMemoryStore
 from langgraph.prebuilt import create_react_agent
 from langchain_ollama import ChatOllama
 
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 checkpointer = MemorySaver()
 
 agent = create_react_agent(llm, tools=[], checkpointer=checkpointer)
@@ -1266,11 +1266,11 @@ def pesquisar(query: str) -> str:
 @tool
 def resumir(texto: str) -> str:
     """Resume um texto longo em uma frase."""
-    llm = ChatOllama(model="llama3.2", temperature=0)
+    llm = ChatOllama(model="qwen3:8b", temperature=0)
     r = llm.invoke(f"Resuma em uma frase: {texto}")
     return r.content
 
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 
 pesquisador = create_react_agent(
     llm, tools=[pesquisar], name="pesquisador",
@@ -1387,7 +1387,7 @@ os.environ["LANGCHAIN_API_KEY"] = "your-key"  # from smith.langchain.com
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 prompt = ChatPromptTemplate.from_template("Explique {conceito} para uma crianca.")
 chain = prompt | llm
 
@@ -1424,7 +1424,7 @@ langfuse_handler = CallbackHandler(
 )
 
 from langchain_ollama import ChatOllama
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 
 # Pass callback to chain
 result = llm.invoke("Ola!", config={"callbacks": [langfuse_handler]})
@@ -1463,7 +1463,7 @@ def buscar(query: str) -> str:
     """Busca informacoes."""
     return f"Resultado para: {query}"
 
-llm = ChatOllama(model="llama3.2", temperature=0)
+llm = ChatOllama(model="qwen3:8b", temperature=0)
 agent = create_react_agent(llm, [buscar])
 
 result = agent.invoke({"messages": [{"role": "user", "content": "Pesquise sobre Python"}]})
